@@ -8,11 +8,14 @@ It measures distance, estimates closing speed, computes time-to-collision every
 the row that proves the decision happened.
 
 <p align="center">
-  <img src="media/poster.png" alt="Mini AEB node: Raspberry Pi with HC-SR04 and camera, stopping at 22.6 cm">
+  <a href="media/demo.mp4">
+    <img src="media/poster.png" alt="Mini AEB node: Raspberry Pi with HC-SR04 and camera, stopping at 22.6 cm">
+  </a>
 </p>
 
 <p align="center">
   <a href="media/demo.mp4"><b>▶ Watch the 2:33 demo</b></a> ·
+  <a href="media/demo.srt">Subtitles</a> ·
   <a href="docs/wiring.md">Wiring</a> ·
   <a href="docs/calibration.md">Calibration</a> ·
   <a href="code/aeb_monitor.py">Code</a>
@@ -41,6 +44,30 @@ SAFE    otherwise
 
 A wall 3 m away is harmless at walking pace and lethal at 3 m/s. Distance alone
 cannot tell those apart. Closing speed can.
+
+## Concepts demonstrated
+
+- **AEB basics.** The production pipeline is perceive → decide → act. This node
+  implements the first two stages and deliberately stops before the actuator:
+  no CAN frame, no brake pressure, no vehicle.
+- **Time-to-collision.** `TTC = distance ÷ closing speed` turns two noisy
+  measurements into one risk number. The same 3 m gap is harmless at walking
+  pace and critical at 3 m/s.
+- **Sensor fusion (intro).** Production AEB often fuses radar and camera. This
+  build is single-sensor for ranging, with the camera capturing evidence at the
+  brake moment; true multi-sensor fusion is the next step.
+- **Ultrasonic time-of-flight ranging.** The HC-SR04 times a 40 kHz burst; the
+  15° cone, soft targets and the no-echo case set the limits.
+- **Short-window estimation.** A 10-sample (~1 s) window steadies noisy range
+  samples into a usable closing speed; the cost is up to ~1 s of lag.
+- **Threshold logic.** SAFE / CAUTION / BRAKE, with BRAKE taking precedence on
+  either a short distance or a short TTC.
+- **Signal conditioning.** A 1 kΩ / 2.2 kΩ divider brings the sensor's 5 V echo
+  to 3.44 V — above the 2.0 V logic-high threshold and below the 3.6 V
+  absolute maximum.
+- **Calibration and evidence.** Ruler-vs-reading checks, a CSV decision log, and
+  a camera frame captured at the brake moment — the record an incident review
+  would ask for.
 
 ## Results
 
@@ -156,8 +183,8 @@ tools/
 - The HC-SR04 is a 15° cone; soft or angled targets return weak echoes.
 - Readings are quantised by the driver and drift with temperature and supply.
   Calibrate before trusting the thresholds (see `docs/calibration.md`).
-- No sensor fusion, no tracking, no ego-motion compensation. Single target,
-  static frame.
+- No multi-sensor fusion (the camera is evidence only), no tracking, no
+  ego-motion compensation. Single target, static frame.
 
 ## Licence
 
