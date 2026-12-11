@@ -1,0 +1,7 @@
+# Laptop / tooling dependencies. The Pi needs only requirements.txt.
+pytest>=8
+ruff>=0.6
+pillow>=10
+numpy>=1.26
+matplotlib>=3.8
+edge-tts>=7

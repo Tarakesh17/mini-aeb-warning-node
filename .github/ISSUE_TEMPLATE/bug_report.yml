@@ -1,0 +1,51 @@
+name: Bug report
+description: Something on the Pi or in the logic behaves wrongly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: run `python3 code/sim_aeb.py`. If the simulation is
+        correct, the problem is wiring, camera or GPIO, not the zone logic.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact output line or CSV row.
+      placeholder: "214.6 cm  v=-  ttc=-  SAFE  ... always 400.0 cm"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options:
+        - Ranging / distance_test.py
+        - Zone logic / aeb_monitor.py
+        - Camera capture
+        - Wiring / divider
+        - Simulation
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Pi model and OS
+      placeholder: "Pi 4B, Raspberry Pi OS Bookworm 64-bit"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight
+      options:
+        - label: Echo goes through the 1 kΩ / 2.2 kΩ divider (or the module runs at 3.3 V)
+          required: true
+        - label: The divider node measures 3.2–3.5 V with power on
+          required: true

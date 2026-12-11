@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+# Deliberately small: this is teaching code that must stay readable to a
+# student typing it from a lab sheet. No style churn for its own sake.
+select = ["E4", "E7", "E9", "F", "I", "B"]
+ignore = ["E501"]

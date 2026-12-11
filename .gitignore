@@ -1,0 +1,21 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Lab artefacts produced on the Pi (keep them off git; attach to a release)
+aeb_log.csv
+aeb_brake_*.jpg
+test.jpg
+
+# Video build scratch
+.build/
+
+# Agent state
+.slim/deepwork/
